@@ -27,8 +27,8 @@ const services = [
     features: [
       "Custom websites",
       "Content management",
-      "E-commerce experiences",
-      "Performance & accessibility",
+      "Game development",
+      "Unreal Engine & Godot",
     ],
     image: "/services-assets/web-product.webp",
     alt: "Dark web application interface on a laptop",
