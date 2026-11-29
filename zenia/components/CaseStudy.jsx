@@ -43,13 +43,16 @@ export default function CaseStudy({ project, onProject, onClose }) {
             </div>
             <p>{p.subtitle}</p>
           </div>
-          <img
-            className={`case-hero${p.cropHero ? " case-hero-crop" : ""}`}
-            src={`/zenia/${p.image}.webp`}
-            alt={p.alt}
-            width="1536"
-            height="1024"
-          />
+          {/* Modo leads with its three interface screens instead of a photo. */}
+          {!p.hideHero && (
+            <img
+              className={`case-hero${p.cropHero ? " case-hero-crop" : ""}`}
+              src={`/zenia/${p.image}.webp`}
+              alt={p.alt}
+              width="1536"
+              height="1024"
+            />
+          )}
           <CaseUI project={project} />
           <div className="case-body">
             <dl className="case-facts">

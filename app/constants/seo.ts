@@ -105,12 +105,44 @@ export const DEFAULT_METADATA: Metadata = {
       'max-snippet': -1,
     },
   },
-  // Icons are static files: app/favicon.ico, app/icon.png, app/apple-icon.png
+  /* The marks are transparent, so the tab icon sits on whatever colour the
+     browser uses. A dark-mode variant swaps the black mark for a white one
+     where the browser supports the media attribute; Firefox ignores it and
+     falls back to the first icon, which is the black one. Declared here
+     because the app/ file convention cannot express `media`. */
+  icons: {
+    /* favicon.ico is not listed here: app/favicon.ico is emitted by Next's
+       file convention already, and repeating it would duplicate the tag. */
+    icon: [
+      {
+        url: '/icon.png',
+        sizes: '512x512',
+        type: 'image/png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark.png',
+        sizes: '512x512',
+        type: 'image/png',
+        media: '(prefers-color-scheme: dark)',
+      },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
   },
   category: 'technology',
+};
+
+// FAQ Page Metadata
+export const FAQ_METADATA: Metadata = {
+  ...pageMetadata(
+    `Questions & answers | ${COMPANY.name}`,
+    `Common questions about working with ${COMPANY.name} — what we build, how projects run, pricing, and what happens after launch.`,
+    '/faq',
+  ),
 };
 
 // Home Page Metadata

@@ -1,261 +1,404 @@
-@font-face {
-  font-family: "Zenia Manrope";
-  src: url("/zenia/manrope-400.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: optional;
-}
+.ds-services {
+  /* Card width as supplied; the gutter tracks .container's left edge instead
+     of centring the card, so the first card still lines up with the heading
+     above it. */
+  --ds-container: min(1376px, calc(100vw - 96px));
+  --ds-card-width: min(1260px, calc(100vw - 96px));
+  --ds-gutter: calc((100vw - var(--ds-container)) / 2);
+  --ds-gap: 24px;
 
-@font-face {
-  font-family: "Zenia Manrope";
-  src: url("/zenia/manrope-500.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: optional;
-}
+  position: relative;
+  width: 100%;
+  padding: 54px 0 40px;
+  overflow: hidden;
 
-@font-face {
-  font-family: "Zenia Manrope";
-  src: url("/zenia/manrope-600.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: optional;
-}
-
-.zenia-services,
-.zenia-services *,
-.zenia-services *::before,
-.zenia-services *::after {
-  box-sizing: border-box;
-}
-
-.zenia-services {
-  width: calc(100% - 96px);
-  max-width: 1376px;
-  margin-inline: auto;
-  padding-block: 30px 135px;
-  color: #0b001a;
-  font-family: "Zenia Manrope", sans-serif;
+  background: #fff;
+  color: #192022;
+  /* Manrope, as everywhere else on the site. */
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
-.zenia-services a {
-  text-decoration: none;
+.ds-services,
+.ds-services *,
+.ds-services *::before,
+.ds-services *::after {
+  box-sizing: border-box;
 }
 
-.zenia-services-heading {
+.ds-services button {
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-services button:focus-visible,
+.ds-services .ds-carousel:focus-visible {
+  outline: 3px solid #2997ff;
+  outline-offset: 6px;
+}
+
+/* Carousel */
+
+.ds-services .ds-carousel {
+  position: relative;
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 40px;
+  align-items: stretch;
+  gap: var(--ds-gap);
+
+  width: 100%;
+  padding: 0 var(--ds-gutter);
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ds-gutter);
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Matches .section-heading h2 ("Good ideas, out in the world"). */
-.zenia-services-heading h2 {
-  margin: 0;
-  color: #0b001a;
-  font-size: clamp(36px, 3.55vw, 52px);
-  font-weight: 400;
-  line-height: 1.14;
-  letter-spacing: -0.045em;
+.ds-services .ds-carousel::-webkit-scrollbar {
+  display: none;
 }
 
-.zenia-services-heading p {
-  margin: 0;
-  padding-bottom: 5px;
-  color: #6c6575;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.7;
-}
+/* Gray service containers */
 
-/* Cards */
-
-.zenia-services-grid {
+.ds-services .ds-service-card {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 56px;
-}
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 40px;
 
-.zenia-services-card {
-  position: relative;
-  container-type: inline-size;
-  isolation: isolate;
-  aspect-ratio: 430 / 502;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  border-radius: clamp(16px, 1.8vw, 24px);
-  background: var(--service-surface);
-  color: var(--service-accent);
-}
+  flex: 0 0 var(--ds-card-width);
+  width: var(--ds-card-width);
+  height: 650px;
+  min-height: 650px;
+  max-height: none;
 
-.zenia-services-stack {
-  --service-surface: #031200;
-  --service-accent: #b4ffa8;
-}
-
-.zenia-services-mobile {
-  --service-surface: #0b001a;
-  --service-accent: #c69ff8;
-}
-
-.zenia-services-web {
-  --service-surface: #030d20;
-  --service-accent: #91d9f5;
-}
-
-.zenia-services-copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: min(8cqw, 40px) 16px 0;
-  text-align: center;
-}
-
-.zenia-services-card h3 {
-  margin: 0 0 clamp(12px, 5.1cqw, 22px);
-  color: inherit;
-  font-family: "Zenia Manrope", sans-serif;
-  font-size: clamp(18px, 7.45cqw, 38px);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-}
-
-/* Buttons */
-
-.zenia-services-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  appearance: none;
+  margin: 0;
+  padding: 44px;
   border: 0;
   border-radius: 40px;
-  padding: 8px 20px;
-  background: var(--service-accent);
-  color: #0b001a;
-  font: 600 12px/1.4 "Zenia Manrope", sans-serif;
-  cursor: pointer;
-  transition: background-color 180ms ease;
+  overflow: hidden;
+
+  background: #f5f5f5;
+  color: #192022;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-.zenia-services-cta:hover {
-  background: #fff;
+/* Text column */
+
+.ds-services .ds-card-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 0 8px;
 }
 
-.zenia-services-cta:focus-visible {
-  outline: 2px solid var(--service-accent);
-  outline-offset: 5px;
+.ds-services .ds-card-header h2 {
+  margin: 0 0 16px;
+  padding: 0;
+
+  color: #192022;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.8px;
+  text-transform: none;
 }
 
-/* Device images scale relative to their card. */
+.ds-services .ds-card-header p {
+  max-width: 260px;
+  margin: 0;
+  padding: 0;
 
-.zenia-services-device {
+  color: #727779;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.2px;
+}
+
+.ds-services .ds-service-points {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+
+  color: #767b7d;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.ds-services .ds-service-points li {
+  margin: 0;
+  padding: 0;
+}
+
+.ds-services .ds-service-points li:first-child {
+  color: #192022;
+}
+
+/* Inset image frames */
+
+.ds-services .ds-card-media {
+  --ds-media-radius: 26px;
+
+  position: relative;
+  min-width: 0;
+  height: 100%;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: var(--ds-media-radius);
+  clip-path: inset(0 round var(--ds-media-radius));
+
+  background: #111112;
+}
+
+.ds-services .ds-card-media img {
   position: absolute;
+  inset: 0;
+
   display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  height: auto;
-  pointer-events: none;
+
+  object-fit: cover;
+
   user-select: none;
+  pointer-events: none;
 }
 
-.zenia-services-stack .zenia-services-device {
-  width: 145%;
+/* Mobile development */
+
+.ds-services .ds-mobile .ds-card-media img {
+  object-position: 52% center;
+}
+
+/* Web development */
+
+.ds-services .ds-web .ds-card-media {
+  background: #000;
+}
+
+.ds-services .ds-web .ds-card-media img {
+  top: 4%;
   left: 0;
-  bottom: -1px;
+  width: 115%;
+  height: 115%;
+  object-position: top center;
 }
 
-.zenia-services-mobile .zenia-services-device {
-  width: 95%;
-  left: 6%;
-  top: 43%;
+/* Fullstack development */
+
+.ds-services .ds-fullstack .ds-card-media {
+  background: #e8e9ec;
 }
 
-.zenia-services-web .zenia-services-device {
-  width: 145%;
-  left: 11%;
-  top: 43%;
+.ds-services .ds-fullstack .ds-card-media img {
+  top: auto;
+  bottom: 0;
+  left: 0;
+
+  width: 120%;
+  height: auto;
+  object-fit: contain;
+
+  filter: drop-shadow(0 -12px 26px rgb(37 40 48 / 8%));
 }
 
-/* Responsive */
+/* AI solutions */
 
-@container (max-width: 340px) {
-  .zenia-services-mobile .zenia-services-device,
-  .zenia-services-web .zenia-services-device {
-    top: 47%;
+.ds-services .ds-ai .ds-card-media {
+  background: #d9abc6;
+}
+
+.ds-services .ds-ai .ds-card-media::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+
+  background: url("/services-assets/ai-chat.webp") center / cover no-repeat;
+
+  filter: blur(24px);
+}
+
+.ds-services .ds-ai .ds-card-media img {
+  left: 3%;
+  width: 94%;
+  object-position: center;
+
+  border-radius: var(--ds-media-radius);
+  clip-path: inset(0 round var(--ds-media-radius));
+}
+
+/* Progress and playback controls: the markup reuses .testimonial-controls,
+   .testimonial-progress and .motion-button from styles.css, so only the
+   spacing below the carousel is set here. */
+
+.ds-services .testimonial-controls {
+  margin-top: 70px;
+}
+
+/* Smaller desktop */
+
+@media (max-width: 1000px) {
+  .ds-services .ds-service-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: 28px;
+
+    height: 590px;
+    min-height: 590px;
+
+    padding: 32px;
+    border-radius: 32px;
+  }
+
+  .ds-services .ds-card-header h2 {
+    font-size: 25px;
+  }
+
+  .ds-services .ds-service-points {
+    gap: 19px;
+    font-size: 15px;
+  }
+
+  .ds-services .ds-card-media {
+    --ds-media-radius: 22px;
   }
 }
 
-/* Breakpoints below mirror .section-heading in styles.css so this heading
-   behaves identically to "Good ideas, out in the world" at every width. */
-@media (max-width: 1100px) {
-  .zenia-services {
-    width: calc(100% - 64px);
+/* Mobile and tablet:
+   thin rim, contained image above, single-column list below */
+
+@media (max-width: 900px) {
+  .ds-services {
+    --ds-card-width: calc(100vw - 32px);
+    --ds-gutter: 16px;
+    --ds-gap: 16px;
+
+    padding: 24px 0;
   }
 
-  .zenia-services-heading {
-    gap: 25px;
+  .ds-services .ds-service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    padding: 8px;
+    border-radius: 36px;
   }
 
-  .zenia-services-grid {
-    gap: 8px;
-    margin-top: 44px;
-  }
-}
+  .ds-services .ds-card-media {
+    --ds-media-radius: 28px;
 
-@media (max-width: 760px) {
-  .zenia-services {
-    width: calc(100% - 40px);
-    padding-block: 30px 77px;
-  }
+    order: -1;
+    flex: 0 0 auto;
 
-  .zenia-services-heading {
-    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 0.95;
   }
 
-  .zenia-services-heading h2 {
-    font-size: 36px;
-    line-height: 1.15;
+  /* Reset every desktop crop and zoom. */
+  .ds-services .ds-service-card .ds-card-media img {
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: none;
+    filter: none;
+    mask-image: none;
+
+    border-radius: inherit;
+    clip-path: none;
   }
 
-  .zenia-services-heading p {
-    margin-top: 20px;
-    font-size: 16px;
-    line-height: 1.65;
-    padding: 0;
-  }
-
-  .zenia-services-heading p br {
+  .ds-services .ds-ai .ds-card-media::before {
     display: none;
   }
 
-  .zenia-services-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-top: 36px;
+  .ds-services .ds-card-copy {
+    order: 1;
+    flex: 1 0 auto;
+    justify-content: flex-start;
+
+    padding: 38px 24px 30px;
   }
 
-  .zenia-services-card {
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
-    border-radius: 20px;
+  .ds-services .ds-card-header h2 {
+    margin-bottom: 12px;
+    font-size: 25px;
+    letter-spacing: -0.6px;
   }
 
+  .ds-services .ds-card-header p {
+    max-width: 320px;
+    font-size: 15px;
+  }
+
+  .ds-services .ds-service-points {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    margin-top: 28px;
+
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .ds-services .testimonial-controls {
+    margin-top: 28px;
+  }
 }
 
-@media (max-width: 370px) {
-  .zenia-services {
-    width: calc(100% - 32px);
+@media (max-width: 380px) {
+  .ds-services .ds-card-copy {
+    padding: 32px 20px 26px;
+  }
+
+  .ds-services .ds-card-header h2 {
+    font-size: 23px;
+  }
+
+  .ds-services .ds-service-points {
+    font-size: 15px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zenia-services-cta {
-    transition: none;
+  .ds-services *,
+  .ds-services *::before,
+  .ds-services *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

@@ -12,13 +12,11 @@ import { BASE_URL } from './constants/seo';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE_URL, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${BASE_URL}/services`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/WebDev`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/MobileDev`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/FullstackDev`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/AIDev`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/work`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/portal`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },

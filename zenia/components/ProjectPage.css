@@ -1,0 +1,244 @@
+.project-page {
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+/* Title on the left, subtitle in its own column on the right, both sitting on
+   the same baseline — the original case study header. */
+.project-page__head {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 60px;
+  padding: 0 0 47px;
+}
+
+/* Breadcrumb: separators come from CSS so they are not read aloud. */
+.project-page__crumbs {
+  margin: 0 0 17px;
+  font-size: 15px;
+  color: #84788f;
+}
+
+.project-page__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-page__crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: #b3abbd;
+}
+
+.project-page__crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.project-page__crumbs [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.project-page__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(38px, 4.6vw, 66px);
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+}
+
+.project-page__subtitle {
+  max-width: 430px;
+  margin: 0;
+  padding-bottom: 3px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Hero and the closing wide shot share one treatment. */
+.project-page__hero,
+.project-page__wide {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--gray);
+}
+
+.project-page__hero--crop {
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+
+.project-page__body {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr;
+  gap: 75px;
+  padding: 70px 0;
+}
+
+.project-page__facts {
+  margin: 0;
+}
+
+.project-page__facts > div {
+  margin-bottom: 24px;
+}
+
+.project-page__facts dt {
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #9a90a4;
+}
+
+.project-page__facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.project-page__facts a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-page__story section + section {
+  margin-top: 35px;
+}
+
+.project-page__story h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.project-page__story p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.project-page__outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.project-page__outcomes span {
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: var(--gray);
+  font-size: 14px;
+}
+
+/* Two images side by side, then the full-width shot beneath them. */
+.project-page__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.project-page__pair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--gray);
+}
+
+.project-page__next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 56px 0 0;
+  padding: 33px 0;
+  border-top: 1px solid #e3e1e7;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-page__next span {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.project-page__next strong {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 900px) {
+  .project-page__body {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 48px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-page {
+    padding-top: 28px;
+  }
+
+  /* Stacks below 760px, as the original did. */
+  .project-page__head {
+    display: block;
+    padding-bottom: 32px;
+  }
+
+  .project-page__crumbs {
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .project-page__title {
+    font-size: 40px;
+  }
+
+  .project-page__subtitle {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .project-page__hero,
+  .project-page__wide,
+  .project-page__pair img {
+    border-radius: 12px;
+  }
+
+  /* Side by side gets too small to read on a phone. */
+  .project-page__pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .project-page__next {
+    margin-top: 36px;
+    padding: 24px 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-page__crumbs a:hover {
+    color: var(--ink);
+  }
+}

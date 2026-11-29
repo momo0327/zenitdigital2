@@ -6,53 +6,40 @@ import { MotionIcon } from "./HeroCarousel";
 const stories = [
   {
     brand: "hemma",
-    name: "Sofia Lind",
-    role: "Co-founder, Hemma",
     quote:
       "They understood the feeling we wanted to create, and brought it to life in every little detail.",
   },
   {
     brand: "relay",
-    name: "Oliver Berg",
-    role: "Founder, Relay",
     quote:
       "Complex on the inside. Simple for our team. Zenia made the whole process feel that way, too.",
   },
   {
     brand: "form",
-    name: "Emma Dahl",
-    role: "Creative director, Form",
     quote:
       "It feels like us. A thoughtful digital home, built by people who cared as much as we did.",
   },
   {
     brand: "north",
-    name: "Jonas Vik",
-    role: "Founder, North",
     quote:
       "They found the quiet confidence in our brand, and gave it somewhere to live online.",
   },
   {
     brand: "lumen",
-    name: "Ida Møller",
-    role: "Product lead, Lumen",
     quote:
       "Clear thinking, start to finish. The work got simpler every time we spoke.",
   },
   {
     brand: "kin",
-    name: "Priya Raman",
-    role: "Co-founder, Kin",
     quote:
       "They designed for the people actually using it. That changed everything for us.",
   },
 ];
-const duration = 7000;
+const duration = 3200;
 const count = stories.length;
 export default function Testimonials({ reducedMotion, blocked }) {
   const [active, setActive] = useState(0),
     [position, setPosition] = useState(0),
-    [elapsed, setElapsed] = useState(0),
     [animated, setAnimated] = useState(true);
   const [paused, setPaused] = useState(reducedMotion),
     [hovered, setHovered] = useState(false),
@@ -63,7 +50,10 @@ export default function Testimonials({ reducedMotion, blocked }) {
   const region = useRef(null),
     track = useRef(null),
     touch = useRef(null),
-    elapsedRef = useRef(0);
+    elapsedRef = useRef(0),
+    // The progress bar is written to directly: putting its width in state
+    // re-rendered the whole carousel on every tick, which made it stutter.
+    barRef = useRef(null);
   const pageVisible = usePageVisible();
   useEffect(() => {
     setPaused(reducedMotion);
@@ -104,28 +94,47 @@ export default function Testimonials({ reducedMotion, blocked }) {
   useEffect(() => {
     if (paused || hovered || focused || !inView || !pageVisible || blocked)
       return;
-    let last = Date.now();
-    const timer = setInterval(() => {
-      const now = Date.now();
+    let last = performance.now();
+    let frame = 0;
+
+    const tick = (now) => {
       elapsedRef.current += Math.min(now - last, 250);
       last = now;
+
       if (elapsedRef.current >= duration) {
         elapsedRef.current = 0;
         setActive((index) => (index + 1) % count);
         setAnimated(!reducedMotion);
         setPosition((index) => (reducedMotion ? (index + 1) % count : index + 1));
       }
-      setElapsed(elapsedRef.current);
-    }, 100);
-    return () => clearInterval(timer);
+
+      // Straight to the DOM, so the bar runs at frame rate without
+      // re-rendering the carousel. The <i> is remounted on whichever dot is
+      // active, so writing to the current ref always targets the right one.
+      if (barRef.current) {
+        const ratio = Math.min(1, elapsedRef.current / duration);
+        barRef.current.style.width = `${ratio * 100}%`;
+      }
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [paused, hovered, focused, inView, pageVisible, blocked, reducedMotion]);
+  // A new slide means a freshly mounted bar; clear it so it never inherits
+  // the previous slide's width for a frame.
+  useEffect(() => {
+    if (barRef.current) barRef.current.style.width = "0%";
+  }, [active]);
+
   function select(index) {
     setPaused(true);
     setActive(index);
     setPosition(index);
     setAnimated(!reducedMotion);
     elapsedRef.current = 0;
-    setElapsed(0);
+    if (barRef.current) barRef.current.style.width = "0%";
     setAnnouncement(`${stories[index].brand} testimonial`);
   }
   const transform = {
@@ -234,10 +243,6 @@ export default function Testimonials({ reducedMotion, blocked }) {
                   </span>
                   <div>
                     <blockquote>“{story.quote}”</blockquote>
-                    <p className="testimonial-person">
-                      {story.name}
-                      <span>{story.role} · Sample quote</span>
-                    </p>
                   </div>
                 </div>
               </article>
@@ -264,13 +269,7 @@ export default function Testimonials({ reducedMotion, blocked }) {
                 aria-pressed={index === active}
                 onClick={() => select(index)}
               >
-                {index === active ? (
-                  <i
-                    style={{
-                      width: `${Math.min(1, elapsed / duration) * 100}%`,
-                    }}
-                  />
-                ) : null}
+                {index === active ? <i ref={barRef} /> : null}
               </button>
             ))}
           </div>

@@ -100,7 +100,7 @@ const Navbar: React.FC<NavbarProps> = ({
               <Link href="/services" className={`${textColor}  hover:opacity-100 px-2 md:px-4 2xl:px-6 py-2 2xl:py-3 rounded-md ${hoverBgColor} transition-all duration-200 text-sm md:text-lg 2xl:text-xl cursor-pointer`}>
                 Services
               </Link>
-              <Link href="/#faq" className={`${textColor}  hover:opacity-100 px-2 md:px-4 2xl:px-6 py-2 2xl:py-3 rounded-md ${hoverBgColor} transition-all duration-200 text-sm md:text-lg 2xl:text-xl cursor-pointer`}>
+              <Link href="/faq" className={`${textColor}  hover:opacity-100 px-2 md:px-4 2xl:px-6 py-2 2xl:py-3 rounded-md ${hoverBgColor} transition-all duration-200 text-sm md:text-lg 2xl:text-xl cursor-pointer`}>
                 FAQ
               </Link>
             </div>

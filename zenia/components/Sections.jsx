@@ -1,8 +1,8 @@
 "use client";
 // Presentational sections retain the original semantic markup and regular CSS.
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ContactContainer from "./ContactContainer";
+import Logo from "./Logo";
 import { homeCaseKeys, projects } from "../constants/projects";
 export function BrandDefinitions({ onContact, onProject }) {
   return (
@@ -66,11 +66,11 @@ export function Cases({ onContact, onProject }) {
           const project = projects[key];
           return (
             <article className="case-card" key={key}>
-              <button
+              <Link
                 className="case-card-image"
                 data-project={key}
+                href={`/work/${key}`}
                 aria-label={`Explore the ${project.name} case study`}
-                onClick={() => onProject(key)}
               >
                 <img
                   src={`/zenia/${project.cardImage}.webp`}
@@ -80,13 +80,13 @@ export function Cases({ onContact, onProject }) {
                   loading="lazy"
                 />
                 <span className="case-view">Explore project</span>
-              </button>
+              </Link>
               <div className="case-card-caption">
                 <div>
                   <h3>
-                    <button data-project={key} onClick={() => onProject(key)}>
+                    <Link data-project={key} href={`/work/${key}`}>
                       {project.name}
-                    </button>
+                    </Link>
                   </h3>
                   <p>{project.tagline}</p>
                 </div>
@@ -158,32 +158,9 @@ function ExploreMark() {
   );
 }
 export function Process({ onContact, onProject, dark }) {
-  const section = useRef(null);
-  const [marksOn, setMarksOn] = useState(false);
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) {
-      setMarksOn(true);
-      return;
-    }
-    // One shared trigger so all four marks begin the same cycle together.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setMarksOn(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    if (section.current) observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
   return (
     <section
-      ref={section}
-      className={`process section${marksOn ? " marks-running" : ""}${
-        dark ? " process-dark" : ""
-      }`}
+      className={`process section${dark ? " process-dark" : ""}`}
       id="process"
       aria-labelledby="process-title"
     >
@@ -296,20 +273,43 @@ export function Portal({ onContact, onProject }) {
             </div>
           </div>
         </figure>
-        <div className="portal-benefits">
-          <div>
-            <h3>A clear view</h3>
-            <p>Milestones, updates, and what’s coming next.</p>
+        {/* Hidden for now. Uncomment to restore: the "Everything in one
+            place" heading, the three points and the half-cropped device.
+
+        <div className="portal-showcase">
+          <div className="portal-showcase-copy">
+            <h3 className="portal-showcase-title">
+              <strong>Everything in one place.</strong> A single shared space
+              for your project, so you always know where things stand without
+              chasing an update or digging through email.
+            </h3>
+            <div className="portal-benefits">
+              <p>
+                <strong>A clear view.</strong> Milestones, progress, and what’s
+                coming next, updated as the work moves so nothing takes you by
+                surprise.
+              </p>
+              <p>
+                <strong>A shared conversation.</strong> Feedback and decisions
+                stay with the work they belong to, so context is never lost
+                between threads.
+              </p>
+              <p>
+                <strong>Everything at hand.</strong> Designs, documents, and
+                deliverables, ready to download whenever you need them.
+              </p>
+            </div>
           </div>
-          <div>
-            <h3>A shared conversation</h3>
-            <p>Feedback and decisions, kept together.</p>
-          </div>
-          <div>
-            <h3>Everything at hand</h3>
-            <p>Your designs, documents, and deliverables.</p>
-          </div>
+          <img
+            className="portal-showcase-art"
+            src="/zenia/portal-ipad-half.webp"
+            alt="An iPad showing the project overview in the client portal"
+            width="724"
+            height="1086"
+            loading="lazy"
+          />
         </div>
+        */}
       </div>
     </section>
   );
@@ -490,12 +490,12 @@ export function PortalActions({ onContact }) {
               Book a walkthrough <span aria-hidden="true">&rarr;</span>
             </span>
           </Link>
-          <a className="portal-action portal-action-accent" href="/#faq">
+          <Link className="portal-action portal-action-accent" href="/faq">
             <span className="portal-action-label">FAQ</span>
             <span className="portal-action-title">
               Questions &amp; answers <span aria-hidden="true">&rarr;</span>
             </span>
-          </a>
+          </Link>
         </div>
         <ContactContainer />
       </div>
@@ -589,6 +589,9 @@ export function Footer({ onContact, onProject }) {
   return (
     <footer className="site-footer" id="contact">
       <div className="container">
+        {/* Hidden for now. Uncomment to restore the "Good things start
+            with a conversation." invitation and its button.
+
         <div className="footer-invitation">
           <h2>
             Good things start
@@ -610,71 +613,58 @@ export function Footer({ onContact, onProject }) {
             </button>
           </div>
         </div>
-        <div className="footer-directory">
-          <div className="footer-identity">
-            <a className="wordmark" href="/#top" aria-label="Zenia home">
-              <span className="brand-text">ZENIA</span>
-            </a>
-            <p>
-              Thoughtful digital.
-              <br />
-              Beautifully built.
-            </p>
-          </div>
-          <nav aria-label="Explore Zenia">
-            <h3>Explore</h3>
-            <Link href="/work">Our work</Link>
-            <a href="/#about">About us</a>
-            <a href="/#process">Our process</a>
-            <a href="/#faq">Questions &amp; answers</a>
-          </nav>
-          <nav aria-label="Our services">
-            <h3>What we do</h3>
-            <button
-              data-service="Mobile development"
-              onClick={() => onContact("Mobile development")}
-            >
-              Mobile development
-            </button>
-            <button
-              data-service="Full-stack development"
-              onClick={() => onContact("Full-stack development")}
-            >
-              Full-stack development
-            </button>
-            <button
-              data-service="Web development"
-              onClick={() => onContact("Web development")}
-            >
-              Web development
-            </button>
-          </nav>
-          <div className="footer-thought">
-            <h3>A shared ambition</h3>
-            <p>
-              Good people. Open minds.
-              <br />
-              Better things, together.
-            </p>
-            <button
-              className="footer-contact-link"
-              data-contact=""
-              onClick={() => onContact()}
-            >
-              Tell us what’s on your mind
-            </button>
-          </div>
-        </div>
+        */}
         <div className="footer-base">
-          <p>
-            © <span id="year">{new Date().getFullYear()}</span> Zenia
+          <p className="footer-base-brand">
+            <Logo />© <span id="year">{new Date().getFullYear()}</span>
           </p>
-          <span>Design &amp; development, together.</span>
-          <div className="footer-links">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <a href="/#top">Back to the top</a>
-          </div>
+          <nav className="footer-strip-nav" aria-label="Footer">
+            {/* The arrow is decorative: it only appears once the strip
+                becomes a stacked list on narrow screens. */}
+            <Link href="/privacy">
+              Privacy Policy
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+            <Link href="/terms">
+              Terms
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+            <Link href="/work">
+              Our work
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+            <a href="/#services">
+              Services
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+            <Link href="/contact">
+              Contact
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+            <a
+              href="https://linkedin.com/company/zeniadigital"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+              <span className="footer-strip-arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          </nav>
+          <a className="footer-strip-top" href="/#top">
+            Back to top
+          </a>
         </div>
       </div>
     </footer>

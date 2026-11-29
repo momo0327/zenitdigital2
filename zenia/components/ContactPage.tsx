@@ -22,9 +22,6 @@ export default function ContactPage() {
           <div className="contact-page__card">
             <span className="contact-page__label">Contact</span>
             <div className="contact-page__group">
-              <p className="contact-page__note">
-                Reach out any time — even if it’s just for a chat.
-              </p>
               <a className="contact-page__email" href={`mailto:${EMAIL}`}>
                 {EMAIL}
               </a>

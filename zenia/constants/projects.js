@@ -2,8 +2,9 @@
 // Projects labelled Internal are Zenia's own live products; the rest are concepts.
 // Images are file names in public/zenia/ without .webp: `image` is the case
 // study photo, `heroImage` the slider photo (default hero-{key}), `cardImage`
-// the homepage and /work card. `slide` is the hero slider copy, one string per
-// line; `ui` is the case study's interface board.
+// the homepage and /work card — which the case study also opens with.
+// `slide` is the hero slider copy, one string per line; `ui` is the case
+// study's interface board.
 export const projects = {
   calyourfriends: {
     name: "Cal Your Friends",
@@ -25,8 +26,16 @@ export const projects = {
     result:
       "A complete product, designed and built end to end: the iPhone and iPad app with a Home Screen widget, the backend and the invite site. It follows the system’s text size, Dark Mode and Reduce Motion settings, and its text passes WCAG AA contrast in both themes.",
     outcomes: ["iPhone & iPad", "Private by design", "Home Screen widget"],
-    cardImage: "calyourfriends",
+    cardImage: "calyourfriends-card",
     tagline: "Find the day everyone’s free.",
+    slide: {
+      // The key would render as one word; the wordmark is three.
+      brand: "cal your friends",
+      short: "CYF",
+      tag: "Mobile app",
+      title: ["Less planning.", "More together."],
+      description: ["Find a time that works.", "Make room for your friends."],
+    },
     ui: {
       heading: "From a free day to a plan.",
       intro:
@@ -36,6 +45,7 @@ export const projects = {
       caption: ["Screens from the app.", "Interface design"],
       screens: ["cyf-day", "cyf-plan", "cyf-invite"],
     },
+    gallery: ["cyf-invite", "cyf-homescreen", "cyf-day"],
     next: "shelfwise",
   },
   shelfwise: {
@@ -68,6 +78,38 @@ export const projects = {
         "Flat ShelfWise desktop dashboard showing stock levels, items running low, stock value and a ready shopping list",
       caption: ["Stock control, without the spreadsheet.", "Interface design"],
     },
+    gallery: ["service-mobile", "service-web", "service-stack"],
+    next: "autowahab",
+  },
+  autowahab: {
+    name: "Auto Wahab Export",
+    label: "Client project",
+    client: "Auto Wahab Export",
+    title: "Every deal, one clear next step.",
+    subtitle:
+      "A sales workspace for a commercial vehicle exporter, built around the pipeline their team already worked to.",
+    image: "autowahab-dashboard",
+    alt: "A desktop monitor showing the Auto Wahab Export dashboard, with pipeline counts, the week's scheduled calls and recent call activity",
+    category: "Full-stack platform · UX & UI",
+    services: ["Discovery & architecture", "UX & UI design", "Full-stack development"],
+    year: "2026",
+    challenge:
+      "Exporting commercial vehicles means tracking a lot at once: which fleets are asking, how many units, which make, and what was promised on the last call. That detail lived across inboxes, spreadsheets and the memory of whoever took the enquiry, so the next step was rarely obvious to anyone but them.",
+    approach:
+      "We built the workspace around the pipeline the team already described out loud: new, contacted, in progress, closed. Each opportunity carries the company, the units and make, the date, and the one action it is waiting on. Companies, calls, emails and valuations sit beside it, so the history of a deal travels with the deal.",
+    result:
+      "A single workspace where the whole team can see what is moving and what needs attention. The board is the day-to-day view, and the underlying model leaves room for quoting and fleet detail to grow into it.",
+    outcomes: ["One shared pipeline", "Deal history in context", "Built to grow"],
+    slide: {
+      brand: "auto wahab export",
+      short: "AW Export",
+      tag: "Platform",
+      title: ["Every deal.", "One clear next step."],
+      description: ["Keep every opportunity", "moving."],
+    },
+    cardImage: "autowahab-dashboard",
+    tagline: "Keep every opportunity moving.",
+    gallery: ["autowahab-site", "hero-autowahab", "autowahab-truck"],
     next: "hemma",
   },
   hemma: {
@@ -103,6 +145,7 @@ export const projects = {
       caption: ["Discover. Explore. Connect.", "Interface design"],
       images: { interior: "hemma-interior" },
     },
+    gallery: ["hemma-interior", "hemma", "hero-hemma"],
     next: "relay",
   },
   relay: {
@@ -145,74 +188,7 @@ export const projects = {
         "Flat Relay desktop dashboard showing delivery metrics, shipments, and performance",
       caption: ["A calmer way to keep things moving.", "Interface design"],
     },
-    next: "form",
-  },
-  form: {
-    name: "Form",
-    title: "More room for good living.",
-    subtitle:
-      "A digital home for considered furniture. An e-commerce experience that lets the products, and the people behind them, shine.",
-    image: "form",
-    alt: "Hands holding a laptop showing the Form furniture website",
-    category: "E-commerce · Web development",
-    services: ["Art direction", "UX & UI design", "Web development"],
-    year: "2025",
-    challenge:
-      "Form wanted its online store to feel as considered as its furniture. The challenge was to give materials, craftsmanship, and everyday use enough room, while keeping the path to finding the right product simple.",
-    approach:
-      "We paired spacious layouts with warm product photography and practical browsing tools. Clear dimensions, material details, and a consistent product structure help customers make informed choices. Behind the scenes, a flexible content system gives the team control over collections and stories.",
-    result:
-      "A complete store concept that connects brand and commerce. The experience is designed to work beautifully on mobile, with reusable content patterns and a focused route from discovery to purchase.",
-    outcomes: [
-      "Mobile-first commerce",
-      "Flexible content system",
-      "Considered product stories",
-    ],
-    cardImage: "project-3",
-    tagline: "A little more room for good design.",
-    slide: {
-      tag: "E-commerce",
-      title: ["More room", "for good living."],
-      description: ["A digital home for", "considered design."],
-    },
-    ui: {
-      heading: "Give good design a little space.",
-      intro:
-        "An online store that lets the materials, the craftsmanship, and the products speak.",
-      label:
-        "Flat Form furniture website with product photography and a shopping collection",
-      caption: [
-        "Considered design, from first look to final detail.",
-        "Interface design",
-      ],
-      images: { chair: "form-chair" },
-    },
-    next: "atlas",
-  },
-  atlas: {
-    name: "Atlas",
-    title: "Every answer, in one place.",
-    subtitle:
-      "A knowledge workspace that helps growing teams find what they already know, without digging through a dozen tools.",
-    image: "service-stack",
-    cropHero: true, // square photo: keeps the original design's crop
-    alt: "Atlas knowledge workspace shown on a desktop screen",
-    category: "Web app · Product design",
-    services: ["Product strategy", "UX & UI design", "Web development"],
-    year: "2026",
-    challenge:
-      "Teams lose hours to questions that have already been answered somewhere. Atlas set out to turn scattered documents, decisions, and conversations into something a person could actually search, without asking anyone to change how they work.",
-    approach:
-      "We designed around retrieval rather than storage. A fast, forgiving search sits at the centre, with structured spaces for teams and a lightweight editor that keeps contributing easy. Clear permissions let people share confidently across a growing organisation.",
-    result:
-      "A complete workspace concept with search at its core. The handover includes a component library, an information architecture built to scale, and patterns for bringing new teams on board.",
-    outcomes: [
-      "Search-first interface",
-      "Scalable permissions",
-      "Reusable component library",
-    ],
-    cardImage: "project-1",
-    tagline: "Everything your team already knows.",
+    gallery: ["relay", "service-stack", "hero-relay"],
     next: "modo",
   },
   modo: {
@@ -222,6 +198,8 @@ export const projects = {
     subtitle: "A UI/UX concept that makes discovering and booking creative workshops feel as inviting as the workshops themselves.",
     image: "hero-modo-ipad",
     heroImage: "hero-modo-ipad",
+    // The case study opens on the three ModoUI screens, not the iPad photo.
+    hideHero: true,
     alt: "A shadowed left hand holding an iPad with the Modo interface, with a right hand holding a pen against a coral background",
     category: "UI/UX design · Design system",
     services: ["Experience mapping", "UI & interaction design", "Design system"],
@@ -230,7 +208,8 @@ export const projects = {
     approach: "The proposed journey moves from discovery to workshop details and a clear booking summary. A warm visual identity, generous typography, and consistent components bring the screens together. Price, location, and experience level stay visible at the moments they matter.",
     result: "A focused interface direction and a reusable foundation for a future prototype. The next step would be testing the booking journey with prospective participants before development.",
     outcomes: ["Three connected screens", "Reusable UI patterns", "Clear booking journey"],
-    cardImage: "hero-modo-ipad",
+    // Exported from the ModoUI markup, so the card shows the real screens.
+    cardImage: "modo-screens",
     tagline: "Every detail, by design.",
     slide: {
       tag: "UI/UX design",
@@ -245,20 +224,20 @@ export const projects = {
         "Three flat Modo interface concepts: workshop discovery, clay workshop details, and a booking summary",
       caption: ["Discovery. Details. A clear next step.", "Interface concept"],
     },
+    gallery: ["hero-modo-ipad", "modo-screens", "hero-modo-ipad"],
     next: "calyourfriends",
   },
 };
 export const projectKeys = Object.keys(projects);
 // The homepage keeps the original design's projects; Zenia's own products
 // follow them on /work.
-export const sliderKeys = ["relay", "hemma", "modo", "form"];
-export const homeCaseKeys = ["hemma", "relay", "form", "atlas"];
+export const sliderKeys = ["relay", "hemma", "autowahab", "calyourfriends"];
+export const homeCaseKeys = ["autowahab", "calyourfriends", "modo", "relay"];
 export const workKeys = [
+  "autowahab",
+  "shelfwise",
+  "calyourfriends",
   "hemma",
   "relay",
-  "form",
-  "atlas",
   "modo",
-  "calyourfriends",
-  "shelfwise",
 ];

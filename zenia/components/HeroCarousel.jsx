@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { projects, sliderKeys } from "../constants/projects";
 import { usePageVisible } from "../hooks";
@@ -45,13 +46,14 @@ export default function HeroCarousel({ onProject, reducedMotion, blocked }) {
       return;
     const timer = setInterval(
       () => setActive((index) => (index + 1) % sliderKeys.length),
-      5000,
+      4000,
     );
     return () => clearInterval(timer);
-  }, [paused, reducedMotion, hovered, focused, blocked, visible]);
+  }, [active, paused, reducedMotion, hovered, focused, blocked, visible]);
   function select(index) {
     setActive(index);
-    setPaused(true);
+    // Deliberately does not pause: choosing a slide should not stop autoplay.
+    // Only the pause button does that, and hover/focus pause it temporarily.
     setAnnouncement(
       `${projects[sliderKeys[index]].name}. ${projects[sliderKeys[index]].category}.`,
     );
@@ -61,8 +63,6 @@ export default function HeroCarousel({ onProject, reducedMotion, blocked }) {
       className="work container"
       id="work"
       aria-label="Selected work"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget))
@@ -73,6 +73,8 @@ export default function HeroCarousel({ onProject, reducedMotion, blocked }) {
         className="showcase showcase-editorial"
         aria-roledescription="carousel"
         aria-label="Selected projects"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         onTouchStart={(event) => {
           touch.current = {
             x: event.changedTouches[0].clientX,
@@ -106,22 +108,21 @@ export default function HeroCarousel({ onProject, reducedMotion, blocked }) {
                 <span
                   className={`project-brand${key === "form" ? " form-brand" : ""}`}
                 >
-                  {key}
+                  {projects[key].slide.brand || key}
                 </span>
                 <div className="slide-tags">
                   <span>{projects[key].slide.tag}</span>
-                  <span>Concept</span>
                 </div>
               </div>
               <h2>{lines(projects[key].slide.title)}</h2>
               <p>{lines(projects[key].slide.description)}</p>
-              <button
+              <Link
                 className="button button-white"
-                onClick={() => onProject(key)}
+                href={`/work/${key}`}
                 tabIndex={index === active ? 0 : -1}
               >
                 Explore the project
-              </button>
+              </Link>
             </div>
             <div className="slide-media">
               <img
@@ -152,7 +153,12 @@ export default function HeroCarousel({ onProject, reducedMotion, blocked }) {
               aria-pressed={index === active}
               onClick={() => select(index)}
             >
-              {projects[key].name}
+              {/* Long names get an abbreviation so the tabs stay on one row;
+                  the full name still announces via aria-label. */}
+              <span aria-hidden="true">
+                {projects[key].slide.short || projects[key].name}
+              </span>
+              <span className="sr-only">{projects[key].name}</span>
             </button>
           ))}
         </div>
