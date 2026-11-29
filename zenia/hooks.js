@@ -42,12 +42,23 @@ export function useScrollReveal(reducedMotion) {
       },
       { threshold: 0.08, rootMargin: "0px 0px -25px 0px" },
     );
-    elements.forEach((element, index) => {
+    // Staggered items step by their position within their own group, not by
+    // their index across the whole page: a global index makes the delay
+    // depend on how many revealed elements happen to precede the group, so
+    // the row can start animating from the middle.
+    const staggered = ".service-card,.zenia-services-card,.process-grid article";
+    elements.forEach((element) => {
       element.setAttribute("data-reveal", "");
-      element.style.setProperty(
-        "--reveal-delay",
-        `${element.matches(".service-card,.zenia-services-card,.process-grid article") ? (index % 3) * 85 : 0}ms`,
-      );
+
+      let delay = 0;
+      if (element.matches(staggered) && element.parentElement) {
+        const siblings = Array.from(element.parentElement.children).filter(
+          (child) => child.matches(staggered),
+        );
+        delay = siblings.indexOf(element) * 85;
+      }
+
+      element.style.setProperty("--reveal-delay", `${delay}ms`);
       observer.observe(element);
     });
     return () => {

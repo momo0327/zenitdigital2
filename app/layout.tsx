@@ -78,11 +78,18 @@ export default function RootLayout({
         ))}
         {/* A plain <script>, not next/script: next/script injects it with
             JavaScript, so crawlers that read the raw HTML never saw it. */}
+        {/* One tag per schema rather than a single array. Tools that read
+            structured data expect an object at the top level and call
+            @context on it directly; an array has no @context of its own. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([LOCAL_BUSINESS_SCHEMA, WEBSITE_SCHEMA]),
+            __html: JSON.stringify(LOCAL_BUSINESS_SCHEMA),
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
         />
       </head>
       <body

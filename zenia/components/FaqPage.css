@@ -1,0 +1,84 @@
+/* White page, hero title in the same style as /work, /services and /contact,
+   then the shared .faq pills from styles.css. */
+
+.faq-page {
+  background: #fff;
+  padding-top: 64px;
+  padding-bottom: 118px;
+}
+
+.faq-page__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(34px, 3.9vw, 58px);
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* Second half drops back, matching the other page headings. */
+.faq-page__title > span {
+  color: #999999;
+}
+
+.faq-page__items {
+  /* The shared .faq rules are a two-column grid on the homepage; here the
+     list runs the full container width under the title. */
+  display: block;
+  margin-top: 56px;
+}
+
+/* Larger than the homepage pills, which sit in a narrower column. Scoped to
+   this page so the shared .faq rules are untouched. */
+.faq-page__items summary {
+  font-size: 19px;
+}
+
+.faq-page__items details p {
+  font-size: 17px;
+}
+
+.faq-page__footer {
+  margin: 44px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.faq-page__footer a {
+  color: var(--ink);
+  border-bottom: 1px solid #0b001a33;
+}
+
+.faq-page__footer a:hover {
+  border-bottom-color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .faq-page {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+
+  .faq-page__title {
+    max-width: none;
+  }
+
+  .faq-page__items {
+    margin-top: 36px;
+  }
+
+  .faq-page__items summary {
+    font-size: 17px;
+  }
+
+  .faq-page__items details p {
+    font-size: 16px;
+  }
+
+  .faq-page__footer {
+    margin-top: 32px;
+  }
+}

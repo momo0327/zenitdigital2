@@ -1,0 +1,114 @@
+.zenia-service-showcase,
+.zenia-service-showcase * {
+  box-sizing: border-box;
+}
+
+.zenia-service-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 20px;
+  /* Clears the section heading above, as the previous grid did. */
+  margin: 56px auto 0;
+}
+
+.zenia-service-showcase-card {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.zenia-service-showcase-card.zenia-service-mobile {
+  --service-accent: #9153ff;
+  --service-surface: #2d1a4b;
+}
+
+.zenia-service-showcase-card.zenia-service-web {
+  --service-accent: #1683f8;
+  --service-surface: #07294d;
+}
+
+.zenia-service-showcase-card.zenia-service-stack {
+  --service-accent: #00bda6;
+  --service-surface: #003c35;
+}
+
+.zenia-service-showcase-card.zenia-service-ai {
+  --service-accent: #ff5268;
+  --service-surface: #510d19;
+}
+
+.zenia-service-category-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 9px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zenia-service-category-link:focus-visible {
+  outline: 2px solid var(--service-accent);
+  outline-offset: 7px;
+}
+
+.zenia-service-category-banner {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: stretch;
+  width: 100%;
+  aspect-ratio: 2.3;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--service-surface);
+  color: #fff;
+}
+
+.zenia-service-category-symbol {
+  display: grid;
+  place-items: center;
+  background: var(--service-accent);
+}
+
+.zenia-service-category-symbol svg {
+  display: block;
+  width: 57%;
+  max-width: 112px;
+  height: auto;
+}
+
+.zenia-service-category-banner h3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7cqw;
+  margin: 0;
+  color: #fff;
+  font: 500 clamp(20px, 6.5cqw, 42px) / 1.12 "Manrope", sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.zenia-service-category-banner h3 span {
+  margin-top: 5px;
+  font-size: 0.66em;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #ffffffd9;
+}
+
+@media (max-width: 760px) {
+  .zenia-service-showcase {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .zenia-service-category-banner {
+    aspect-ratio: 1.9;
+  }
+
+  .zenia-service-category-banner h3 {
+    font-size: clamp(24px, 8cqw, 40px);
+  }
+}

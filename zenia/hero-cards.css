@@ -54,6 +54,8 @@
 .showcase-editorial .slide-relay { background: #b9fbb6; }
 .showcase-editorial .slide-form { background: #9dd4fd; }
 .showcase-editorial .slide-modo { background: #fc554b; color: #240000; }
+.showcase-editorial .slide-autowahab { background: #a2d9fe; color: #06243d; }
+.showcase-editorial .slide-calyourfriends { background: #fde59c; color: #221b08; }
 @media (max-width: 1100px) and (min-width: 901px) {
   .showcase-editorial .slide-copy { width: 44%; min-height: 500px; padding: 30px 0 30px 30px; }
   .showcase-editorial .slide-copy h2 { font-size: 37px; }
@@ -82,7 +84,6 @@
 @media (max-width: 480px) {
   .showcase-editorial .slide-copy { padding: 24px 23px 20px; }
   .showcase-editorial .slide-topline { gap: 13px; margin-bottom: 25px; }
-  .showcase-editorial .slide-tags span:last-child { display: none; }
   .showcase-editorial .slide-copy h2 { font-size: clamp(30px, 8vw, 38px); }
   .work .project-selector button { padding-inline: 13px; }
 }

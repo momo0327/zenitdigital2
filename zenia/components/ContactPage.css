@@ -17,7 +17,7 @@
 
 /* Second line drops back, matching .portal-intro h2 > span. */
 .contact-page__title > span {
-  color: #96969b;
+  color: #999999;
 }
 
 .contact-page__cards {
@@ -57,16 +57,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-}
-
-.contact-page__note {
-  margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0;
-  color: var(--muted);
-  max-width: 30ch;
 }
 
 .contact-page__address {
@@ -135,6 +125,11 @@
 }
 
 @media (max-width: 760px) {
+  /* Matches the work page: no ch cap on a phone. */
+  .contact-page__title {
+    max-width: none;
+  }
+
   .contact-page {
     padding-top: 32px;
     padding-bottom: 72px;

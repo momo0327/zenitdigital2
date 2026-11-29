@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
       { source: "/zenit", destination: "/", permanent: true },
       { source: "/zenit/:path+", destination: "/:path+", permanent: true },
       { source: "/ContactPage", destination: "/contact", permanent: true },
-      { source: "/faqs", destination: "/#faq", permanent: true },
+      { source: "/faqs", destination: "/faq", permanent: true },
+      // The /services page is built but not ready to show. Temporary (307) so
+      // search engines keep the URL: delete this line to bring the page back,
+      // and restore the nav links in zenia/components/Navigation.jsx.
+      { source: "/services", destination: "/#services", permanent: false },
       // One host for search engines: www serves the same pages as the apex.
       { source: "/", has: [{ type: "host", value: "www.zeniadigital.se" }], destination: "https://zeniadigital.se/", permanent: true },
       { source: "/:path+", has: [{ type: "host", value: "www.zeniadigital.se" }], destination: "https://zeniadigital.se/:path+", permanent: true },

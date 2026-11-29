@@ -11,11 +11,19 @@
   margin-bottom: 64px;
 }
 
+/* Same size as the contact page heading. As a flex item the title
+   shrink-wraps its text, so the vw term in its clamp needs the row's free
+   space to reach it. */
 .work-page__title {
+  flex: 1 1 auto;
+  /* The grey half runs on from the black one and wraps naturally, so the
+     line is capped by width rather than a hard <br>. */
+  max-width: 17ch;
+  min-width: 0;
   margin: 0;
   font-family: var(--font);
   font-weight: 500;
-  font-size: clamp(42px, 5.2vw, 78px);
+  font-size: clamp(34px, 3.9vw, 58px);
   line-height: 1.13;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -23,10 +31,9 @@
 
 /* Second line drops back, matching the contact page heading. */
 .work-page__title > span {
-  color: #96969b;
+  color: #999999;
 }
 
-/* Layout switch */
 .work-page__views {
   display: flex;
   flex: none;
@@ -190,6 +197,7 @@
   margin-top: 96px;
 }
 
+
 @media (hover: hover) and (pointer: fine) {
   .work-card__image:hover img {
     transform: scale(1.03);
@@ -215,10 +223,18 @@
 }
 
 @media (max-width: 760px) {
+  /* The ch cap is a desktop wrap control. On a phone it would stop the line
+     short of the screen edge, which reads as smaller type than the contact
+     page heading even though both are 34px. */
+  .work-page__title {
+    max-width: none;
+  }
+
   .work-page {
     padding-top: 32px;
     padding-bottom: 72px;
   }
+
 
   /* Grid stacks to one column; list stays a row, just more compact. */
   .work-page__items--grid {
@@ -275,6 +291,7 @@
     margin-top: 56px;
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .work-card__image img,

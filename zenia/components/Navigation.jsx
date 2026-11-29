@@ -15,8 +15,8 @@ export function Header({ onContact, onMenu, menuOpen, dark, transparent }) {
       <Logo />
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/work">Work</Link>
-        <Link href="/services">Services</Link>
-        <Link href="/about">About us</Link>
+        <a href="/#services">Services</a>
+        <Link href="/faq">FAQ</Link>
         <Link href="/portal">Client portal</Link>
       </nav>
       <button
@@ -137,19 +137,19 @@ export function Menu({ onClose, onContact, onProject, reducedMotion, origin }) {
             >
               Work
             </Link>
-            <Link
+            <a
               style={{ "--link-index": 1 }}
-              href="/services"
+              href="/#services"
               onClick={() => close()}
             >
               Services
-            </Link>
+            </a>
             <Link
               style={{ "--link-index": 2 }}
-              href="/about"
+              href="/faq"
               onClick={() => close()}
             >
-              About us
+              FAQ
             </Link>
             <Link
               style={{ "--link-index": 3 }}
