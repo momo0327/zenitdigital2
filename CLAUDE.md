@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Next.js 15 company website for Zenit Digital built with React 19, TypeScript, and Tailwind CSS 4. The project uses the App Router architecture and includes animated UI components with GSAP.
+This is a Next.js 16 company website for Zenit Digital built with React 19, TypeScript, and Tailwind CSS 4. The project uses the App Router architecture and includes animated UI components with GSAP.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15.5.3 with Turbopack
-- **React**: 19.1.0
+- **Framework**: Next.js 16 with Turbopack (deployed with OpenNext on Cloudflare Workers)
+- **React**: 19.3.1
 - **TypeScript**: 5.x (strict mode enabled)
 - **Styling**: Tailwind CSS 4 with PostCSS
 - **Animation**: GSAP 3.13.0
@@ -25,6 +25,7 @@ npm run dev          # Start development server with Turbopack
 # Build & Deploy
 npm run build        # Build for production with Turbopack
 npm start           # Start production server
+npm run deploy      # Build and deploy to Cloudflare by hand (pushes to main deploy via .github/workflows/deploy.yml)
 
 # Code Quality
 npm run lint        # Run ESLint (configured with Next.js ESLint rules)

@@ -7,7 +7,7 @@ Complete project structure with naming conventions and organizational patterns.
 ```
 zenitdigital2/
 │
-├── app/                                 # Next.js 15 App Router
+├── app/                                 # Next.js 16 App Router
 │   │
 │   ├── constants/                       # ✅ Centralized configuration
 │   │   ├── index.ts                    # Re-export all constants
